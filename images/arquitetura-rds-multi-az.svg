@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="Arial, sans-serif">
+  <rect width="1200" height="720" fill="#ffffff"/>
+  <text x="600" y="42" text-anchor="middle" font-size="29" font-weight="700" fill="#111827">Arquitetura — Amazon RDS Multi-AZ com Secrets Manager</text>
+  <text x="600" y="70" text-anchor="middle" font-size="15" fill="#4b5563">Banco MySQL gerenciado, réplica síncrona, credenciais rotativas e conexão SSL/TLS</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#374151"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <!-- CommandHost -->
+  <rect x="35" y="150" width="235" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="152" y="184" text-anchor="middle" font-size="19" font-weight="700" fill="#1d4ed8">Amazon EC2</text>
+  <text x="152" y="208" text-anchor="middle" font-size="14" font-weight="700" fill="#374151">CommandHost</text>
+  <text x="152" y="234" text-anchor="middle" font-size="12" fill="#4b5563">AWS CLI + cliente MySQL</text>
+  <text x="152" y="256" text-anchor="middle" font-size="12" fill="#4b5563">global-bundle.pem</text>
+  <text x="152" y="278" text-anchor="middle" font-size="12" fill="#4b5563">Testes de conexão e failover</text>
+
+  <!-- VPC -->
+  <rect x="315" y="100" width="550" height="455" rx="18" fill="#f9fafb" stroke="#6b7280" stroke-width="2" stroke-dasharray="8 4"/>
+  <text x="590" y="130" text-anchor="middle" font-size="18" font-weight="700" fill="#374151">Amazon VPC — RDSVPC</text>
+
+  <!-- AZ A -->
+  <rect x="345" y="155" width="235" height="330" rx="12" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="462" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#4b5563">Zona de Disponibilidade A</text>
+  <rect x="370" y="215" width="185" height="150" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="462" y="245" text-anchor="middle" font-size="17" font-weight="700" fill="#047857">RDS MySQL</text>
+  <text x="462" y="267" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">Primária</text>
+  <text x="462" y="291" text-anchor="middle" font-size="11" fill="#6b7280">Leitura e escrita</text>
+  <text x="462" y="311" text-anchor="middle" font-size="11" fill="#6b7280">backups automatizados</text>
+  <text x="462" y="331" text-anchor="middle" font-size="11" fill="#6b7280">logs → CloudWatch</text>
+
+  <!-- AZ B -->
+  <rect x="600" y="155" width="235" height="330" rx="12" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="717" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#4b5563">Zona de Disponibilidade B</text>
+  <rect x="625" y="215" width="185" height="150" rx="10" fill="#f0fdf4" stroke="#059669" stroke-width="2" stroke-dasharray="6 3"/>
+  <text x="717" y="245" text-anchor="middle" font-size="17" font-weight="700" fill="#047857">RDS MySQL</text>
+  <text x="717" y="267" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">Réplica síncrona</text>
+  <text x="717" y="291" text-anchor="middle" font-size="11" fill="#6b7280">Standby Multi-AZ</text>
+  <text x="717" y="311" text-anchor="middle" font-size="11" fill="#6b7280">pronta para failover</text>
+  <text x="717" y="331" text-anchor="middle" font-size="11" fill="#6b7280">mesma versão do banco</text>
+
+  <!-- replication arrow -->
+  <line x1="555" y1="290" x2="625" y2="290" stroke="#059669" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="590" y="278" text-anchor="middle" font-size="10" fill="#047857">replicação</text>
+  <text x="590" y="310" text-anchor="middle" font-size="10" fill="#047857">síncrona</text>
+
+  <!-- failover arrow -->
+  <path d="M462 370 C462 410, 717 410, 717 370" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7 4" marker-end="url(#arrow)"/>
+  <text x="590" y="418" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">failover automático</text>
+
+  <!-- endpoint box -->
+  <rect x="430" y="505" width="320" height="65" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="590" y="530" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">Endpoint DNS do RDS</text>
+  <text x="590" y="551" text-anchor="middle" font-size="11" fill="#78350f">estável durante o failover</text>
+
+  <!-- Secrets Manager -->
+  <rect x="910" y="115" width="250" height="150" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="1035" y="147" text-anchor="middle" font-size="18" font-weight="700" fill="#6d28d9">AWS Secrets Manager</text>
+  <text x="1035" y="173" text-anchor="middle" font-size="12" fill="#374151">segredo do banco</text>
+  <text x="1035" y="195" text-anchor="middle" font-size="12" fill="#374151">credenciais + endpoint</text>
+  <text x="1035" y="217" text-anchor="middle" font-size="12" fill="#374151">chave aws/secretsmanager</text>
+  <text x="1035" y="239" text-anchor="middle" font-size="12" fill="#374151">acesso via IAM</text>
+
+  <!-- Rotation Lambda -->
+  <rect x="910" y="315" width="250" height="120" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="1035" y="347" text-anchor="middle" font-size="17" font-weight="700" fill="#c2410c">AWS Lambda</text>
+  <text x="1035" y="371" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">Rotação de senha</text>
+  <text x="1035" y="393" text-anchor="middle" font-size="11" fill="#6b7280">agendada a cada 30 dias</text>
+  <text x="1035" y="413" text-anchor="middle" font-size="11" fill="#6b7280">atualiza usuário no RDS</text>
+
+  <!-- KMS -->
+  <rect x="910" y="475" width="250" height="85" rx="12" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.8"/>
+  <text x="1035" y="505" text-anchor="middle" font-size="16" font-weight="700" fill="#374151">AWS KMS</text>
+  <text x="1035" y="528" text-anchor="middle" font-size="11" fill="#4b5563">criptografia do segredo</text>
+
+  <!-- CloudWatch -->
+  <rect x="910" y="590" width="250" height="70" rx="12" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.8"/>
+  <text x="1035" y="618" text-anchor="middle" font-size="15" font-weight="700" fill="#374151">CloudWatch Logs</text>
+  <text x="1035" y="639" text-anchor="middle" font-size="11" fill="#4b5563">logs do mecanismo MySQL</text>
+
+  <!-- CommandHost to Secrets Manager -->
+  <line x1="270" y1="205" x2="910" y2="190" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrowBlue)"/>
+  <text x="590" y="178" text-anchor="middle" font-size="10" fill="#1d4ed8">recupera segredo via AWS CLI</text>
+
+  <!-- CommandHost to RDS endpoint -->
+  <path d="M270 300 C330 300, 360 500, 430 535" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrowBlue)"/>
+  <text x="330" y="455" font-size="10" fill="#1d4ed8">conexão MySQL</text>
+  <text x="330" y="470" font-size="10" fill="#1d4ed8">com SSL/TLS</text>
+
+  <!-- Secrets Manager to Lambda -->
+  <line x1="1035" y1="265" x2="1035" y2="315" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arrow)"/>
+  <text x="1070" y="294" text-anchor="middle" font-size="10" fill="#6d28d9">invoca</text>
+
+  <!-- Lambda to RDS -->
+  <path d="M910 375 C870 375, 860 330, 810 290" fill="none" stroke="#ea580c" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="870" y="345" text-anchor="middle" font-size="10" fill="#c2410c">atualiza senha</text>
+
+  <!-- KMS to secret -->
+  <line x1="1035" y1="475" x2="1035" y2="265" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <text x="1060" y="430" text-anchor="middle" font-size="10" fill="#4b5563">criptografa</text>
+
+  <!-- RDS to CloudWatch -->
+  <path d="M810 350 C870 470, 890 600, 910 615" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <text x="885" y="525" text-anchor="middle" font-size="10" fill="#4b5563">logs</text>
+
+  <!-- legend -->
+  <text x="40" y="640" font-size="12" font-weight="700" fill="#374151">Legenda:</text>
+  <line x1="40" y1="660" x2="85" y2="660" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <text x="95" y="664" font-size="11" fill="#4b5563">acesso do cliente</text>
+  <line x1="240" y1="660" x2="285" y2="660" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="295" y="664" font-size="11" fill="#4b5563">replicação</text>
+  <line x1="420" y1="660" x2="465" y2="660" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6 3" marker-end="url(#arrow)"/>
+  <text x="475" y="664" font-size="11" fill="#4b5563">failover</text>
+  <line x1="570" y1="660" x2="615" y2="660" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <text x="625" y="664" font-size="11" fill="#4b5563">logs / criptografia</text>
+</svg>
